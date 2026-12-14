@@ -1,7 +1,8 @@
 {
   "name": "better-go-syntax",
-  "displayName": "Better Go Syntax",
-  "description": "A syntax improvement for go lang",
+  "displayName": "Better Go and XGo Syntax",
+  "description": "TextMate syntax highlighting for Go and XGo",
+  "license": "SEE LICENSE IN THIRD_PARTY_NOTICES.md",
   "icon": "icon.png",
   "version": "2.0.0",
   "scripts": {
@@ -17,7 +18,8 @@
     "highlighting",
     "coloring",
     "color",
-    "go"
+    "go",
+    "xgo"
   ],
   "engines": {
     "vscode": "^1.0.0"

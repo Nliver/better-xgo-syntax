@@ -8,8 +8,15 @@ const { openTokenizer } = require('./tokenizer.cjs');
 let tokenizer;
 let demoDirectory;
 before(async () => {
-  const root = execFileSync('xgo', ['env', 'XGOROOT'], { encoding: 'utf8' }).trim();
-  demoDirectory = path.join(root, 'demo');
+  try {
+    const root = execFileSync('xgo', ['env', 'XGOROOT'], { encoding: 'utf8' }).trim();
+    demoDirectory = path.join(root, 'demo');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+    throw new Error('Install XGo v1.8.0 and add xgo to PATH to run npm run test:examples.', { cause: error });
+  }
+  assert.ok(fs.statSync(demoDirectory, { throwIfNoEntry: false })?.isDirectory(),
+    `Missing XGo demo directory at ${demoDirectory}. Set XGOROOT to an XGo installation that includes the demos.`);
   tokenizer = await openTokenizer();
 });
 after(() => tokenizer?.dispose());

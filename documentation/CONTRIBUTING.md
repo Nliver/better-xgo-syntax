@@ -1,16 +1,11 @@
-## How do I setup the project?
+# Contributing to the grammars
 
-Take a look at `documentation/setup.md` for details on installing dependencies and such.
+For XGo changes, edit `syntaxes/xgo.tmLanguage.json` and add scope assertions
+to `tests/grammar.test.cjs`. Example fixtures live in `tests/fixtures/`.
+Follow the [build and test instructions](../README.md#building-and-testing-the-grammars)
+to refresh the export and run the tests.
 
-## Adding a Feature
-
-If you believe you've successfully made a change.
-- Create a `your_feature.go` file in the `language_examples/` folder. Once it is created, add C++ code to it that demonstrates your feature (more demonstration the better).
-- Then use `project test` to generate specs for all the examples.
-- If there were no side effects, then `your_feature.spec.yaml` should be the only new/changed file. However, if there were side effects then some of the other `.spec.yaml` files will be changed. Sometimes those side effects are good, sometimes they're irrelevent, and often times they're a regression. 
-- Once that is ready, make a pull request!
-
-# How things work
+## How the Go grammar works
 
 - Everything really begins in `main/main.rb`
 - The TLDR is
@@ -18,7 +13,6 @@ If you believe you've successfully made a change.
     - we create patterns using `Pattern.new` and `PatternRange.new`
     - we decide which patterns "go first" by putting them in the `grammar[:$initial_context]`
     - then we compile the grammar to a .tmLanguage.json file 
-- Sadly the C++ repo is a bit of spaghetti, due in large part to the language complexity
 
 ## If you already know about Textmate Grammars 
 
@@ -198,13 +192,13 @@ By supplying one of the unit testing keys to the pattern, you can ensure that pa
 - `should_not_fully_match` asserts that the pattern does not match all the characters in the test strings.
   - note: `should_not_fully_match` does not imply `should_partial_match`, that is a failure to match satisfies `should_not_fully_match` 
 
-### Integration Testing
-Integration testing uses `vscode-textmate` to confirm that that the fixture files (found at `test/fixtures`) have the same tokens and scopes as described in the spec files (found at `test/specs`). Each issue should have a fixture and spec file or an entry in `test/fixtures/issues/skipped issues` explaining why it was skipped.
+### Go integration tests
 
-#### Commands
-`npm test [path/to/fixture]` runs the specified test or all if no test specified.
-`npm run generate-specs [-- --generate-all] [-- path/to/fixture]` used to generate spec files for newly added fixtures, or, if needed, the specified fixture, or all of them.
-`npm run sort-specs` used to resort the spec keys. This command has no effect on the passing/not passing status of a test
+Add a `.go` example in `language_examples/` that exercises the rule you changed.
+In the [project environment](setup.md), run `commands/project/build` and then
+`commands/project/test` from the repository root. The test command regenerates
+the token snapshots in `language_examples/*.spec.yaml`. Check their diffs for
+scope changes in both the new example and existing examples.
 
 ## Other Resources
 - https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide Visual Studio Code's guide to language grammar
