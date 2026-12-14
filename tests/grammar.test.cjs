@@ -58,6 +58,15 @@ test('tokenizes interpolated expressions, then resumes the surrounding string', 
   expectToken(tokens, '!', 'string.quoted.double.xgo');
 });
 
+test('distinguishes percentages in prose from format placeholders', () => {
+  const prose = tokenize('echo "100% sure, 50% done, 80% sûr"\necho `95.5%  off`');
+  assert.ok(!prose.some(t => t.scopes.includes('constant.other.placeholder.xgo')));
+  const formats = tokenize('printf "%+v %s % d % x % 8d % .2f %[2]d %% %dms % dms % d度"');
+  const placeholders = formats.filter(t => t.scopes.includes('constant.other.placeholder.xgo'));
+  assert.deepEqual(placeholders.map(t => t.text),
+    ['%+v', '%s', '% d', '% x', '% 8d', '% .2f', '%[2]d', '%%', '%d', '% d', '% d']);
+});
+
 test('consumes each $$ pair before looking for an interpolation', () => {
   const tokens = tokenize('echo "$${literal} $$${actual}"');
   assert.equal(tokens.filter(t => t.text === '$$' && t.scopes.includes('constant.character.escape.xgo')).length, 2);
