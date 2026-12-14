@@ -7,7 +7,9 @@ The original Go extension and its Go grammar use the [MIT license](LICENSE).
 The XGo grammar and its tokenizer, scope tests, demo tests, and greeting fixture
 come from [goplus/xgo-tmLanguage at 3346f67](https://github.com/goplus/xgo-tmLanguage/commit/3346f6786a3a31a5e8da84350e0398b2adbc9865).
 That project's original contributions use the [Apache License 2.0](LICENSES/Apache-2.0.txt).
-`tests/examples.test.cjs` includes local changes to report missing test prerequisites.
+Local changes to the grammar and its tests distinguish percentages in prose
+from format placeholders. The demo tests also accept an explicit `XGOROOT`
+and report missing prerequisites.
 
 The Go-compatible rules in `syntaxes/xgo.tmLanguage.json` are adapted from
 [goplus/vscode-xgo at a91eb3d](https://github.com/goplus/vscode-xgo/blob/a91eb3dfacba864ad86683c660195dc10d054c9c/syntaxes/gop.tmLanguage.json).

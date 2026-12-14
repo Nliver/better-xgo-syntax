@@ -9,11 +9,11 @@ let tokenizer;
 let demoDirectory;
 before(async () => {
   try {
-    const root = execFileSync('xgo', ['env', 'XGOROOT'], { encoding: 'utf8' }).trim();
-    demoDirectory = path.join(root, 'demo');
+    const root = process.env.XGOROOT || execFileSync('xgo', ['env', 'XGOROOT'], { encoding: 'utf8' }).trim();
+    demoDirectory = path.resolve(root, 'demo');
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    throw new Error('Install XGo v1.8.0 and add xgo to PATH to run npm run test:examples.', { cause: error });
+    throw new Error('Set XGOROOT to the XGo v1.8.0 directory or add xgo to PATH.', { cause: error });
   }
   assert.ok(fs.statSync(demoDirectory, { throwIfNoEntry: false })?.isDirectory(),
     `Missing XGo demo directory at ${demoDirectory}. Set XGOROOT to an XGo installation that includes the demos.`);

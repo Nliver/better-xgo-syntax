@@ -195,10 +195,16 @@ By supplying one of the unit testing keys to the pattern, you can ensure that pa
 ### Go integration tests
 
 Add a `.go` example in `language_examples/` that exercises the rule you changed.
-In the [project environment](setup.md), run `commands/project/build` and then
-`commands/project/test` from the repository root. The test command regenerates
-the token snapshots in `language_examples/*.spec.yaml`. Check their diffs for
-scope changes in both the new example and existing examples.
+Install the [Go build dependencies](setup.md#work-on-go) and the root npm
+dependencies. Run both commands from the repository root.
+
+```sh
+FORNIX_FOLDER="$PWD" commands/project/build
+FORNIX_FOLDER="$PWD" commands/project/test
+```
+
+The test command regenerates the token snapshots in `language_examples/*.spec.yaml`.
+Check their diffs for scope changes in both the new example and existing examples.
 
 ## Other Resources
 - https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide Visual Studio Code's guide to language grammar
